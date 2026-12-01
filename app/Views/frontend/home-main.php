@@ -931,6 +931,8 @@
                          <?php
                             if(!empty($gallery)){
                                 foreach($gallery as $img) {
+                                    echo $img['image'].',';
+                                    echo validImg($img['image']);
                                 ?>
                         <!-- slide 1 -->
                         <div class="swiper-slide">

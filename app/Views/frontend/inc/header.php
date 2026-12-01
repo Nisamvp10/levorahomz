@@ -47,6 +47,9 @@
                                     $taglines = tagline();
                                     if(!empty($taglines)) {
                                         foreach($taglines as $tagline) {
+                                         echo '<pre>';
+                                         echo $tagline->image;
+                                         echo validImg($tagline->image);
                                             ?>
                                              <div class="swiper-slide d-flex gap-3">
                                                        <img src="<?= validImg($tagline->image)?>" alt="img"/>
