@@ -87,6 +87,7 @@
                                     <a href="mailto:<?=getappdata('email');?>" class="cl-text-3 link">
                                         <?=getappdata('email');?>
                                     </a>
+                                    <p class="text-white link fw-medium mb-12"> <?=getappdata('address');?></p>
                                 </div>
                             </div>
                         </div>
@@ -125,9 +126,7 @@
                                 <p class="footer-heading footer-heading-mobile text-white">MY ACCOUNT</p>
                                 <div class="tf-collapse-content">
                                     <ul class="footer-menu-list">
-                                        <li><a href="#" class="cl-text-3 link">A/ Suite 305, Metro Plaza, Edappally,
-                                                Kochi 682024, India</a>
-                                        </li>
+                                        
                                         <li><a href="#" class="cl-text-3 link">+91 8113905557 - Thodupuzha</a></li>
                                         <li><a href="#" class="cl-text-3 link">+91 8086017775 - Trippunithura</a></li>
                                         <li><a href="#" class="cl-text-3 link">+91 9539122022 - Koothattukulam</a></li>
