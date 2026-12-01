@@ -39,10 +39,10 @@ class PartnershipController extends Controller {
         if ($file && $file->isValid() && !$file->hasMoved()) {
             // Upload new image
             $upload = json_decode($this->imgUploader->uploadimg($file, 'partnership'), true);
-            $imagePath = ($upload['status'] == true ? base_url($upload['file']) : '');
+            $imagePath = ($upload['status'] == true ? $upload['file'] : '');
         } else {
             // Keep old image if no new upload
-            $imagePath = $selectedImage;
+            $imagePath = str_replace(base_url(),'',$selectedImage);
         }
 
         $id = decryptor($this->request->getPost('itmId'));
@@ -92,6 +92,7 @@ class PartnershipController extends Controller {
             $status = true;
             foreach($data as &$key) {
                $key['encrypted_id'] = encryptor($key['id']);
+               $key['image'] = validImg($key['image']);
             }
             $result = $data;
         }else{
@@ -102,8 +103,8 @@ class PartnershipController extends Controller {
     public function getPartnership($id=false) {
         $data = $this->partnershipModel->where(['id' => decryptor($id)])->first();
         if ($data) {
-            $bannedadatatar['image'] = !empty($data['image']) 
-                ? $data['image']
+            $data['image'] = !empty($data['image']) 
+                ? validImg($data['image'])
                 : base_url('uploads/default.png');
             return $this->response->setJSON($data);
         }
