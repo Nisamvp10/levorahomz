@@ -151,6 +151,14 @@ $routes->get('dashboard','admin\AuthController::login');
         $routes->post('coupen-code/save','CoupenCodeController::save');
         $routes->get('coupen-code/edit/(:any)','CoupenCodeController::getinfo/$1');
         $routes->get('coupen-code/delete/(:any)','CoupenCodeController::delete/$1');
+
+        //contact locations
+        $routes->get('contact-locations','ContactLocationController::index');
+        $routes->post('contact-locations/data','ContactLocationController::list');
+        $routes->post('contact-locations/save','ContactLocationController::save');
+        $routes->get('contact-locations/edit/(:any)','ContactLocationController::getInfo/$1');
+        $routes->post('contact-locations/status/(:any)','ContactLocationController::toggleStatus/$1');
+        $routes->delete('contact-locations/delete/(:any)','ContactLocationController::delete/$1');
           
 });
 $routes->group('', ['filter' => 'auth'], function($routes)

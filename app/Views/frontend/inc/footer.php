@@ -133,7 +133,8 @@
                                         <li><a href="#" class="cl-text-3 link">+91 9539122022 - Koothattukulam</a></li>
                                         <li><a href="#" class="cl-text-3 link">+91 9048134377 - Mala</a></li>
                                         <li><a href="#" class="cl-text-3 link">+91 9048134355 - Muvattupuzha</a></li>
-                                    </ul>
+                                        <li><a href="#" class="cl-text-3 link">+91 8086046161 - Wadakkanchery</a></li>
+                                    </ul>  
                                 </div>
                             </div>
                         </div>
