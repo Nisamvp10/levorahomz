@@ -141,9 +141,7 @@ function products() {
 
         success: function (res) {
 
-            console.log('Page:', currentPage);
-            console.log('Category:', category);
-            console.log('Response:', res);
+        
 
             if (res.status == 200) {
 
@@ -362,11 +360,14 @@ function renderProducts(products, append = false) {
                         <i class="icon icon-Star"></i>
 
                     </div>
+                    <?php 
+
+                      if(getappdata('price_mode') == 'on') { ?>
 
                     <div class="price-wrap">
 
                         <span class="price-new text-primary fw-semibold">
-
+                        
                             ${product.offer_price}
 
                         </span>
@@ -378,6 +379,7 @@ function renderProducts(products, append = false) {
                         </span>
 
                     </div>
+                    <?php } ?>
 
                     <p class="description text-caption-01 mb-10">
 

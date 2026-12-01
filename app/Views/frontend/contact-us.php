@@ -37,65 +37,116 @@
 
 <!-- Contact -->
 
+<?php if (!empty($contactLocations)) : ?>
+<style>
+    .showroom-location-container .contact-location-item {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    .showroom-location-container .contact-location-item .content {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+    }
+    .showroom-location-container .contact-brand-label {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #003800;
+        background-color: #eef7f2;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+        align-self: flex-start;
+    }
+    .showroom-location-container .contact-location-place {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+    }
+    .showroom-location-container .contact-tel-link {
+        color: inherit;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+    .showroom-location-container .contact-tel-link:hover {
+        color: #003800;
+        text-decoration: underline;
+    }
+    .showroom-location-container .contact-map-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 12px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #003800;
+        text-decoration: none;
+    }
+    .showroom-location-container .contact-map-link:hover {
+        text-decoration: underline;
+    }
+</style>
+
 <section class="showroom-location-container">
     <div class="container">
-        <div class="col-md-12">
-            <div class="adventage-container">
-                <div class="row align-center">
-                    <div class="col-md-3 no-padding">
+        <div class="adventage-container">
+            <div class="row g-3 g-md-4 justify-content-center">
+                <?php foreach ($contactLocations as $item) : ?>
+                    <?php
+                        $rawPhone     = trim((string) ($item['contact_number'] ?? ''));
+                        $telHref      = preg_replace('/[^\d+]/', '', $rawPhone);
+                        $placeId      = trim((string) ($item['address_id'] ?? ''));
+                        $hasValidMap  = $placeId !== '' && preg_match('/^[A-Za-z0-9_-]{10,255}$/', $placeId);
+                        $mapQueryText = trim((string) ($item['address'] ?? '')) ?: trim((string) ($item['location'] ?? ''));
+                        $mapsUrl      = $hasValidMap
+                            ? 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode($mapQueryText) . '&query_place_id=' . rawurlencode($placeId)
+                            : '';
+                    ?>
+                    <div class="col-12 col-sm-6 col-lg-3 d-flex">
                         <div class="box-icon_V01 wow fadeInLeft contact-location-item">
                             <span class="icon">
                                 <i class="icon-Armchair"></i>
                             </span>
                             <div class="content">
-                                <h6 class="title">Thodupuzha</h6>
-                                <h3>+91 8113905557</h3>
-                                <p class="text cl-text-2"> Suite 305, Metro Plaza, Edappally, Kochi 682024, India</p>
+                                <?php if (!empty($item['brand_name'])) : ?>
+                                    <span class="contact-brand-label"><?= esc($item['brand_name']) ?></span>
+                                <?php endif; ?>
+                                <h6 class="title"><?= esc($item['title']) ?></h6>
+                                <?php if (!empty($item['location'])) : ?>
+                                    <p class="contact-location-place cl-text-2"><?= esc($item['location']) ?></p>
+                                <?php endif; ?>
+                                <h3>
+                                    <?php if ($telHref !== '') : ?>
+                                        <a href="tel:<?= esc($telHref, 'attr') ?>" class="contact-tel-link">
+                                            <?= esc($rawPhone) ?>
+                                        </a>
+                                    <?php else : ?>
+                                        <?= esc($rawPhone) ?>
+                                    <?php endif; ?>
+                                </h3>
+                                <p class="text cl-text-2"><?= nl2br(esc($item['address'])) ?></p>
+                                <?php if ($hasValidMap) : ?>
+                                    <a href="<?= esc($mapsUrl, 'attr') ?>" target="_blank" rel="noopener noreferrer" class="contact-map-link">
+                                        View on Google Maps
+                                        <i class="icon icon-ArrowUpRight1"></i>
+                                    </a>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
-
-                    <div class="col-md-3 no-padding">
-                        <div class="box-icon_V01 wow fadeInLeft contact-location-item">
-                            <span class="icon">
-                                <i class="icon-Armchair"></i>
-                            </span>
-                            <div class="content">
-                                <h6 class="title">Trippunithura</h6>
-                                <h3>+91 8086017775</h3>
-                                <p class="text cl-text-2"> Suite 305, Metro Plaza, Edappally, Kochi 682024, India</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 no-padding">
-                        <div class="box-icon_V01 wow fadeInLeft contact-location-item">
-                            <span class="icon">
-                                <i class="icon-Armchair"></i>
-                            </span>
-                            <div class="content">
-                                <h6 class="title">Koothattukulam</h6>
-                                <h3>+91 9539122022</h3>
-                                <p class="text cl-text-2"> Suite 305, Metro Plaza, Edappally, Kochi 682024, India</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-3 no-padding">
-                        <div class="box-icon_V01 wow fadeInLeft contact-location-item">
-                            <span class="icon">
-                                <i class="icon-Armchair"></i>
-                            </span>
-                            <div class="content">
-                                <h6 class="title">Mala</h6>
-                                <h3>+91 9048134377</h3>
-                                <p class="text cl-text-2"> Suite 305, Metro Plaza, Edappally, Kochi 682024, India</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </div>
 </section>
+<?php endif; ?>
 
 
 
