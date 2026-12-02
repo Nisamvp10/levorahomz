@@ -152,8 +152,8 @@
 
 <section class="section-contact flat-spacing">
     <div class="container contact-main-container">
-        <div class="row gy-5 flex-wrap-reverse">
-            <div class="col-md-6 no-margin padding-top-bottom">
+        <div class="row gy-4 gy-md-5 gx-md-5 flex-wrap-reverse align-items-center">
+            <div class="col-12 col-md-6 no-margin padding-top-bottom">
                 <div class="col-left">
                     <div class="heading d-grid gap-8">
                         <h4>Get in touch with us</h4>
@@ -193,7 +193,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 contact-form-container no-margin padding-top-bottom">
+            <div class="col-12 col-md-6 contact-form-container no-margin padding-top-bottom">
                 <!-- <h4 class="mb-8">Get In Touch</h4>
                 <p class="mb-24 cl-text-2">
                     Use the form below to get in touch with the sales team
@@ -202,26 +202,26 @@
                     <div class="form-content">
                         <div class="tf-grid-layout sm-col-2">
                             <fieldset class="tf-field">
-                                <label for="your-name" class="tf-lable fw-medium">
+                                <label for="contact-name" class="tf-lable fw-medium">
                                     Your Name
                                     <span class="text-primary">*</span>
                                 </label>
-                                <input type="text" id="your-name" placeholder="Your Name*" required>
+                                <input type="text" id="contact-name" placeholder="Your Name*" required>
                             </fieldset>
                             <fieldset class="tf-field">
-                                <label for="your-email" class="tf-lable fw-medium">
+                                <label for="contact-email" class="tf-lable fw-medium">
                                     Your Email
                                     <span class="text-primary">*</span>
                                 </label>
-                                <input type="email" id="your-email" placeholder="Your Email*" required>
+                                <input type="email" id="contact-email" placeholder="Your Email*" required>
                             </fieldset>
                         </div>
                         <fieldset class="tf-field">
-                            <label for="your-email" class="tf-lable fw-medium">
+                            <label for="contact-message" class="tf-lable fw-medium">
                                 Your Message
                                 <span class="text-primary">*</span>
                             </label>
-                            <textarea placeholder="Your Message*" required></textarea>
+                            <textarea id="contact-message" placeholder="Your Message*" required></textarea>
                         </fieldset>
                         <div class="checkbox-wrap">
                             <input class="tf-check flex-shrink-0" type="checkbox" id="agree-term-2">

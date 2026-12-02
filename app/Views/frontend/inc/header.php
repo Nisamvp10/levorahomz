@@ -86,11 +86,7 @@
             <div class="header-inner_wrap">
                 <div class="container-full">
                     <div class="header-inner">
-                        <div class="box-open-menu-mobile d-xl-none">
-                            <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-open-menu">
-                                <i class="icon icon-List"></i>
-                            </a>
-                        </div>
+                      
                         <div class="header-left">
                             <a href="<?=base_url();?>" class="logo-site d-flex">
                                 <img loading="lazy" width="120" height="30" src="<?= base_url('public/assets/template/');?>assets/images/main-logo.png"
@@ -102,56 +98,29 @@
                                         <span class="name-category fw-medium lh-24">Browse by Category</span>
                                         <i class="icon icon-CaretDown"></i>
                                     </div>
-                                    <ul class="box-nav-category active-item">
-                                    
                                     <?php $menus = navigationMenuhm(); ?>
-
-                                                                                
-                                        <ul class="box-nav-category active-item">
-
-                                            <?php foreach ($menus as $menu){ ?>
-
-                                                <?php
-                                             
-                                                $hasSubmenu = !empty($menu['submenu']);
-                                                ?>
-
-                                                <li class="<?= $hasSubmenu ? 'has-menu-lv2' : 'menu-item' ?>">
-
-                                                    <a href="<?= base_url('category/' . $menu['slug']) ?>"
-                                                    class="nav-category_link">
-
-                                                        <span class="cus-text">
-                                                            <?= esc($menu['category']) ?>
-                                                        </span>
-
-                                                        <?php if ($hasSubmenu){ ?>
-
-                                                            <i class="icon icon-CaretRightThin"></i>
-
-                                                        <?php }; ?>
-
-                                                    </a>
-
-
+                                    <ul class="box-nav-category active-item">
+                                        <?php foreach ($menus as $menu){ ?>
+                                            <?php
+                                            $hasSubmenu = !empty($menu['submenu']);
+                                            ?>
+                                            <li class="<?= $hasSubmenu ? 'has-menu-lv2' : 'menu-item' ?>">
+                                                <a href="<?= base_url('category/' . $menu['slug']) ?>"
+                                                class="nav-category_link">
+                                                    <span class="cus-text">
+                                                        <?= esc($menu['category']) ?>
+                                                    </span>
                                                     <?php if ($hasSubmenu){ ?>
-
-                                                        <div class="sub-menu-lv2 123 123">
-
-                                                            <?php renderCategoryMenu($menu['submenu']); ?>
-
-                                                        </div>
-
+                                                        <i class="icon icon-CaretRightThin"></i>
                                                     <?php }; ?>
-
-                                                </li>
-
-                                            <?php }; ?>
-
-                                        </ul>
-
-                                        
-                                        
+                                                </a>
+                                                <?php if ($hasSubmenu){ ?>
+                                                    <div class="sub-menu-lv2">
+                                                        <?php renderCategoryMenu($menu['submenu']); ?>
+                                                    </div>
+                                                <?php }; ?>
+                                            </li>
+                                        <?php }; ?>
                                     </ul>
                                 </div>
                                 <form action="search-result.html" class="form-search-nav style-5 d-none d-xl-flex">
@@ -200,6 +169,11 @@
                                     </li>
                                 </ul>
                             </nav>
+                        </div>
+                          <div class="box-open-menu-mobile d-xl-none d-md-none">
+                            <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-open-menu">
+                                <i class="icon icon-List"></i>
+                            </a>
                         </div>
                     </div>
                 </div>

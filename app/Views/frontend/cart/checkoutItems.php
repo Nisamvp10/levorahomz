@@ -31,7 +31,7 @@
     $totalAmt = round($totalAmt);
     ?>
 
-<div class="cart-checkout-wrapper w-100 mb-0 border w-100 mt-0" style="w-100">
+<div class="cart-checkout-wrapper w-100 mb-0 border mt-0">
             <div class="coupon_code right" data-aos="fade-up" data-aos-delay="400">
                 <h3 class="p-10 bg-off-white py-3 px-2">Order Summary  (<?= count($subtotal) ?>)</h3>
                 <div class="coupon_inner p-2">

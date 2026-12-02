@@ -138,36 +138,32 @@
                         </div>
                         <!-- slide 3 -->
                         <div class="swiper-slide">
-                            <div class="swiper-slide">
-                                <div class="box-why view-counter">
-                                    <p class="h1 fw-medium">
-                                        <span class="number" data-speed="1000" data-to="96">120</span>
-                                    </p>
-                                    <p class="title h5 fw-medium">
-                                        Partner Brands
-                                    </p>
-                                    <p class="sub cl-text-2">
-                                        We collaborate with trusted furniture manufacturers and premium brands to ensure
-                                        the highest quality.
-                                    </p>
-                                </div>
+                            <div class="box-why view-counter">
+                                <p class="h1 fw-medium">
+                                    <span class="number" data-speed="1000" data-to="96">120</span>
+                                </p>
+                                <p class="title h5 fw-medium">
+                                    Partner Brands
+                                </p>
+                                <p class="sub cl-text-2">
+                                    We collaborate with trusted furniture manufacturers and premium brands to ensure
+                                    the highest quality.
+                                </p>
                             </div>
                         </div>
                         <!-- slide 4 -->
                         <div class="swiper-slide">
-                            <div class="swiper-slide">
-                                <div class="box-why view-counter">
-                                    <p class="h1 fw-medium">
-                                        <span class="number" data-speed="1000" data-to="16">25</span><span>k+</span>
-                                    </p>
-                                    <p class="title h5 fw-medium">
-                                        Happy Customers
-                                    </p>
-                                    <p class="sub cl-text-2">
-                                        Thousands of families and businesses trust us to furnish their spaces with
-                                        comfort, elegance, and reliability.
-                                    </p>
-                                </div>
+                            <div class="box-why view-counter">
+                                <p class="h1 fw-medium">
+                                    <span class="number" data-speed="1000" data-to="16">25</span><span>k+</span>
+                                </p>
+                                <p class="title h5 fw-medium">
+                                    Happy Customers
+                                </p>
+                                <p class="sub cl-text-2">
+                                    Thousands of families and businesses trust us to furnish their spaces with
+                                    comfort, elegance, and reliability.
+                                </p>
                             </div>
                         </div>
                     </div>
@@ -186,7 +182,7 @@
     <div class="container">
         <div class="row align-center">
 
-            <div class="col-md-6">
+            <div class="col-12 col-lg-8 mx-auto">
                 <h3 class="mb-12 text-align-center margin-bottom-20">
                     Offering Rare And Beautiful Items Worldwide
                 </h3>
@@ -196,10 +192,10 @@
                     exceptional customer service and value.</p>
             </div>
 
-            <div class="col-md-12">
+            <div class="col-12">
                 <div class="adventage-container">
-                    <div class="row align-center">
-                        <div class="col-md-3 no-padding">
+                    <div class="row g-3 g-md-4 justify-content-center">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <!-- <i class="icon-Armchair"></i> -->
@@ -216,7 +212,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-3 no-padding">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <img loading="lazy" width="100" height="100"
@@ -232,7 +228,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 no-padding">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <img loading="lazy" width="100" height="100"
@@ -248,7 +244,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 no-padding">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <img loading="lazy" width="100" height="100"
@@ -264,7 +260,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 no-padding">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <img loading="lazy" width="100" height="100"
@@ -279,7 +275,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-3 no-padding">
+                        <div class="col-12 col-sm-6 col-lg-4 d-flex">
                             <div class="box-icon_V01 wow fadeInLeft whyus-container">
                                 <span class="icon">
                                     <img loading="lazy" width="100" height="100"
@@ -297,6 +293,7 @@
                 </div>
             </div>
         </div>
+    </div>
 
 </section>
 <!-- /Banner Why Choose -->

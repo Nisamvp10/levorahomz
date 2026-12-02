@@ -53,7 +53,7 @@
         <div class="container">
             <div class="login-wrapper">
                 <div class="row gx-5">
-                    <div class="col-xl-6 offset-xl-0 col-md-5 m-auto offset-md-2">
+                    <div class="col-12 col-md-8 col-lg-6 mx-auto">
                         <div class="contact-info-area">
                             <div class="contact-content">
                                 <h2 class="contact-content__title">Forgot Password</h2>

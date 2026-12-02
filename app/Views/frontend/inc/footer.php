@@ -149,8 +149,8 @@
                             </p>
                         </div>
 
-                        <div class="col-lg-3 d-none d-lg-block">
-                            <div class="d-flex align-items-center justify-content-end gap-20">
+                        <div class="footer-social-wrap">
+                            <div class="d-flex align-items-center justify-content-center justify-content-lg-end gap-20">
                                 <a href="https://www.facebook.com/" target="_blank" class="d-flex"><i
                                         class="fs-20 text-white link icon icon-FacebookLogo"></i></a>
                                 <a href="https://x.com/" target="_blank" class="d-flex"><i
@@ -200,34 +200,76 @@
         <div class="canvas-body">
             <div class="mb-content-top">
                 <ul class="nav-ul-mb" id="wrapper-menu-navigation"></ul>
+                <?php $mobileMenus = navigationMenuhm(); ?>
+                <?php if (!empty($mobileMenus)): ?>
+                    <div class="mb-category-section">
+                        <p class="mb-category-heading">Browse by Category</p>
+                        <ul class="mb-category-list">
+                            <?php foreach ($mobileMenus as $catIdx => $menu): ?>
+                                <?php $hasSubmenu = !empty($menu['submenu']); ?>
+                                <li>
+                                    <div class="mb-category-link-row">
+                                        <a href="<?= base_url('category/' . $menu['slug']) ?>" class="mb-cat-link">
+                                            <?= esc($menu['category']) ?>
+                                        </a>
+                                        <?php if ($hasSubmenu): ?>
+                                            <button type="button"
+                                                class="mb-cat-toggle collapsed"
+                                                data-bs-toggle="collapse"
+                                                data-bs-target="#mb-cat-<?= $catIdx ?>"
+                                                aria-expanded="false"
+                                                aria-controls="mb-cat-<?= $catIdx ?>"
+                                                aria-label="Toggle <?= esc($menu['category']) ?> subcategories">
+                                                <i class="icon icon-CaretDown"></i>
+                                            </button>
+                                        <?php endif; ?>
+                                    </div>
+                                    <?php if ($hasSubmenu): ?>
+                                        <div id="mb-cat-<?= $catIdx ?>" class="collapse">
+                                            <ul class="mb-subcat-list">
+                                                <?php foreach ($menu['submenu'] as $sub): ?>
+                                                    <li>
+                                                        <a href="<?= base_url('product/' . $sub['slug']) ?>">
+                                                            <?= esc($sub['category']) ?>
+                                                        </a>
+                                                    </li>
+                                                <?php endforeach; ?>
+                                            </ul>
+                                        </div>
+                                    <?php endif; ?>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
             </div>
             <div class="need-help-wrap">
                 <p class="nd-title h6 fw-medium mb-16">Need Help?</p>
-                <p class="lh-26 cl-text-2 mb-4">
-                    600 N Michigan Ave, Chicago, IL 60611, USA
-                </p>
-                <a href="https://www.google.com/maps?q=600+N+Michigan+Ave+Chicago,+IL+60611+USA" target="_blank"
-                    class="text-decoration-underline text-primary lh-26 mb-16">
-                    Open in Maps
-                </a>
-                <a href="mailto:hi.amere@gmail.com" class="cl-text-2 link mb-8">
-                    hi.amere@gmail.com
-                </a>
-                <a href="tel:3156666688" class="cl-text-2 link">
-                    315-666-6688
-                </a>
+                <?php if (!empty(getappdata('address'))): ?>
+                    <p class="lh-26 cl-text-2 mb-8">
+                        <?= esc(getappdata('address')); ?>
+                    </p>
+                <?php endif; ?>
+                <?php if (!empty(getappdata('email'))): ?>
+                    <a href="mailto:<?= esc(getappdata('email')); ?>" class="cl-text-2 link mb-8 d-block">
+                        <?= esc(getappdata('email')); ?>
+                    </a>
+                <?php endif; ?>
+                <?php if (!empty(getappdata('phone'))): ?>
+                    <a href="tel:<?= esc(getappdata('phone')); ?>" class="cl-text-2 link d-block">
+                        <?= esc(getappdata('phone')); ?>
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
         <div class="canvas-footer">
-            <div class="d-flex justify-content-center border-end">
+            <div class="d-flex justify-content-center w-100">
                 <div class="tf-currencies">
                     <select class="tf-dropdown-select style-default type-currencies">
-                        <option selected data-thumbnail="<?= base_url('public/assets/template/assets/images/country/us.png');?>">(USD ₹)</option>
-                        <option data-thumbnail="<?= base_url('public/assets/template/assets/images/country/vn.png');?>">(VND ₫)</option>
+                        <option selected data-thumbnail="<?= base_url('public/assets/template/assets/images/country/us.png');?>">(INR ₹)</option>
                     </select>
                 </div>
             </div>
-            
         </div>
     </div>
     <!-- /Mobile Menu -->
@@ -269,7 +311,7 @@
                         <div class="form-content">
                             <?=csrf_field();?>
                             <input type="hidden" name="productId" id="productId">
-                            <div class="tf-grid-layout sm-col-12">
+                            <div class="tf-grid-layout tf-col-1">
                                 <fieldset class="tf-field">
                                     <label for="your-name" class="tf-lable fw-medium">Your Name<span class="text-primary">*</span></label>
                                     <input type="text" id="your-name" placeholder="Your Name*" name="name" >
@@ -280,7 +322,7 @@
                             <div class="tf-grid-layout sm-col-2">
                                 <fieldset class="tf-field">
                                     <label for="your-phone-number" class="tf-lable fw-medium">Your phone number<span class="text-primary">*</span></label>
-                                    <input type="tel" id="your-name" inputmode="numeric" placeholder="Your phone number*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" name="phone" >
+                                    <input type="tel" id="your-phone-number" inputmode="numeric" placeholder="Your phone number*" oninput="this.value = this.value.replace(/[^0-9]/g, '')" name="phone" >
                                     <span id="phoneError" class="text-danger"></span>
                                 </fieldset>
                                 <fieldset class="tf-field">
@@ -292,8 +334,8 @@
 
 
                             <fieldset class="tf-field">
-                                <label for="your-email" class="tf-lable fw-medium">Description<span class="text-primary">*</span></label>
-                                <textarea placeholder="Your Message*" name="message"></textarea>
+                                <label for="your-message" class="tf-lable fw-medium">Description<span class="text-primary">*</span></label>
+                                <textarea id="your-message" placeholder="Your Message*" name="message"></textarea>
                                 <span id="messageError" class="text-danger"></span>
                             </fieldset>
                         </div>
@@ -612,5 +654,3 @@
             </div>
         </div>
     </div>
-
-</main>

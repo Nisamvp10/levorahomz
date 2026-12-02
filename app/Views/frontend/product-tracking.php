@@ -70,12 +70,12 @@
                 <div class="row">
                   
                  <form action="<?= base_url('track-order') ?>" id="trackOrderForm" method="post">
-                    <div class="col-md-12 d-flex align-items-center justify-content-center m-auto w-100">
-                        <div class="form-group w-50 mb-0">
-                            <input type="text" style="border-radius: 10px 0 0 10px" class="form-control" id="trackingNumber"  name="trackingNumber" placeholder="Enter Tracking Number">
+                    <div class="col-12 col-md-8 col-lg-6 d-flex align-items-stretch justify-content-center m-auto">
+                        <div class="form-group flex-grow-1 mb-0">
+                            <input type="text" style="border-radius: 10px 0 0 10px" class="form-control h-100" id="trackingNumber"  name="trackingNumber" placeholder="Enter Tracking Number">
                         </div>
                          <div class="">
-                            <button type="submit" class="btn btn-primary p-2 rounded-0">Search</button>
+                            <button type="submit" class="btn btn-primary px-3 py-2 h-100" style="border-radius: 0 10px 10px 0">Search</button>
                         </div>
                     </div>
                  </form>
