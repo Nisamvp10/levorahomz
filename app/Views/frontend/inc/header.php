@@ -86,11 +86,7 @@
             <div class="header-inner_wrap">
                 <div class="container-full">
                     <div class="header-inner">
-                        <div class="box-open-menu-mobile d-xl-none">
-                            <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-open-menu">
-                                <i class="icon icon-List"></i>
-                            </a>
-                        </div>
+                      
                         <div class="header-left">
                             <a href="<?=base_url();?>" class="logo-site d-flex">
                                 <img loading="lazy" width="120" height="30" src="<?= base_url('public/assets/template/');?>assets/images/main-logo.png"
@@ -173,6 +169,11 @@
                                     </li>
                                 </ul>
                             </nav>
+                        </div>
+                          <div class="box-open-menu-mobile d-xl-none d-md-none">
+                            <a href="#mobileMenu" data-bs-toggle="offcanvas" class="btn-open-menu">
+                                <i class="icon icon-List"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
