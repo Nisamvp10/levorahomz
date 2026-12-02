@@ -175,7 +175,7 @@
             <div class="container-full">
                 <div class="banner-collect-v02">
                     <div class="col-left wow fadeInUp">
-                        <ul class="tab-btn-wrap-v3 style-2 lg-overflow-auto" role="tablist">
+                        <ul class="tab-btn-wrap-v3 style-2" role="tablist">
                             <li class="nav-tab-item" role="presentation">
                                 <a href="#moderm" data-bs-toggle="tab" class="tf-btn-tab active" role="tab">
                                     <span class="h3">Modern Lounge Chair</span>

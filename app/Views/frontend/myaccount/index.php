@@ -134,6 +134,7 @@
                                  <h2>Recent Order History</h2>
                                  <a href="#" class="view-all">View All</a>
                               </div>
+                              <div class="table-responsive">
                               <table>
                                  <thead>
                                     <tr>
@@ -165,6 +166,7 @@
                                    ?>
                                  </tbody>
                               </table>
+                              </div>
                            </div>
                         </div>
                      </div>
@@ -179,6 +181,7 @@
                            <div class="header">
                               <h2>Order History</h2>
                            </div>
+                           <div class="table-responsive">
                            <table>
                               <thead>
                                  <tr>
@@ -212,6 +215,7 @@
                                  <!-- Add more rows as necessary -->
                               </tbody>
                            </table>
+                           </div>
                            <div class="pagination">
                               <a href="#" class="prev"
                                  ><i class="fa-solid fa-chevron-left"></i
@@ -321,7 +325,7 @@
                                  <span>Delivered</span>
                               </div>
                            </div>
-                           <div class="product-table">
+                           <div class="product-table table-responsive">
                               <table>
                                  <thead>
                                     <tr>
@@ -383,7 +387,7 @@
                         <!-- Wishlist Section Start -->
                         <div class="wishlist-wrapper fix bg-white">
                            <div class="container">
-                              <form action="#" class="woocommerce-cart-form">
+                              <form action="#" class="woocommerce-cart-form table-responsive">
                                  <table class="wishlist_table">
                                     <thead>
                                        <tr>

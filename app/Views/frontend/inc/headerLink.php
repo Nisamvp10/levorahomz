@@ -25,6 +25,7 @@
 
     <link rel="stylesheet" href="<?=base_url('public/assets/template/');?>assets/css/animate.css">
     <link rel="stylesheet" type="text/css" href="<?=base_url('public/assets/template/');?>assets/css/styles.css">
+    <link rel="stylesheet" type="text/css" href="<?=base_url('public/assets/template/');?>assets/css/responsive-custom.css">
     <link href="https://cdn.jsdelivr.net/npm/toastr@2.1.4/build/toastr.min.css" rel="stylesheet">
     <!-- Favicon and Touch Icons  -->
     <link rel="shortcut icon" href="<?=base_url('public/assets/template/');?>assets/images/logo/main-logo.png">

@@ -102,56 +102,29 @@
                                         <span class="name-category fw-medium lh-24">Browse by Category</span>
                                         <i class="icon icon-CaretDown"></i>
                                     </div>
-                                    <ul class="box-nav-category active-item">
-                                    
                                     <?php $menus = navigationMenuhm(); ?>
-
-                                                                                
-                                        <ul class="box-nav-category active-item">
-
-                                            <?php foreach ($menus as $menu){ ?>
-
-                                                <?php
-                                             
-                                                $hasSubmenu = !empty($menu['submenu']);
-                                                ?>
-
-                                                <li class="<?= $hasSubmenu ? 'has-menu-lv2' : 'menu-item' ?>">
-
-                                                    <a href="<?= base_url('category/' . $menu['slug']) ?>"
-                                                    class="nav-category_link">
-
-                                                        <span class="cus-text">
-                                                            <?= esc($menu['category']) ?>
-                                                        </span>
-
-                                                        <?php if ($hasSubmenu){ ?>
-
-                                                            <i class="icon icon-CaretRightThin"></i>
-
-                                                        <?php }; ?>
-
-                                                    </a>
-
-
+                                    <ul class="box-nav-category active-item">
+                                        <?php foreach ($menus as $menu){ ?>
+                                            <?php
+                                            $hasSubmenu = !empty($menu['submenu']);
+                                            ?>
+                                            <li class="<?= $hasSubmenu ? 'has-menu-lv2' : 'menu-item' ?>">
+                                                <a href="<?= base_url('category/' . $menu['slug']) ?>"
+                                                class="nav-category_link">
+                                                    <span class="cus-text">
+                                                        <?= esc($menu['category']) ?>
+                                                    </span>
                                                     <?php if ($hasSubmenu){ ?>
-
-                                                        <div class="sub-menu-lv2 123 123">
-
-                                                            <?php renderCategoryMenu($menu['submenu']); ?>
-
-                                                        </div>
-
+                                                        <i class="icon icon-CaretRightThin"></i>
                                                     <?php }; ?>
-
-                                                </li>
-
-                                            <?php }; ?>
-
-                                        </ul>
-
-                                        
-                                        
+                                                </a>
+                                                <?php if ($hasSubmenu){ ?>
+                                                    <div class="sub-menu-lv2">
+                                                        <?php renderCategoryMenu($menu['submenu']); ?>
+                                                    </div>
+                                                <?php }; ?>
+                                            </li>
+                                        <?php }; ?>
                                     </ul>
                                 </div>
                                 <form action="search-result.html" class="form-search-nav style-5 d-none d-xl-flex">
